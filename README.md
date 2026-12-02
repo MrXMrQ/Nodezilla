@@ -1,20 +1,34 @@
 # Nodezilla
 
-A simple and flexible tool to **visualize graphs** either from a JSON file or by generating random graphs.
+Draws graphs from JSON files or random generation, built with Python and Matplotlib.
 
-## Features
-
-- Load and display graphs from a `.json` file
-- Generate random graphs with configurable options
-- Customizable node positions, labels, and colors
-- Global graph settings for consistent styling
-- Automatic override of individual node/edge colors when a global color is specified
+> [!NOTE]
+> Archived learning project from 2025. Not maintained.
 
 ---
 
-## JSON Graph Format
+## About
 
-To load a graph from a JSON file, use the following format:
+Nodezilla loads graphs (nodes and edges) from a JSON file or generates random ones, and draws them in a small desktop window. Positions, labels and colors can be set per node, or once for the whole graph. I built it to learn how to model graphs in code and how to embed Matplotlib in a GUI.
+
+---
+
+## Tech
+
+Python · CustomTkinter · Matplotlib
+
+---
+
+## Getting Started
+
+```bash
+pip install customtkinter matplotlib
+python main.py
+```
+
+---
+
+## Graph Format
 
 ```json
 "graph3": {
@@ -32,33 +46,19 @@ To load a graph from a JSON file, use the following format:
 }
 ```
 
-### Field Details
+| Field | Meaning |
+|---|---|
+| `global_settings.name` | Graph name (optional) |
+| `global_settings.color` | Overrides all node and edge colors (optional) |
+| `nodes[].id` | Unique integer id |
+| `nodes[].pos` | Position as `[x, y]`, integers or floats |
+| `nodes[].label`, `nodes[].color` | Optional |
+| `edges[].source`, `edges[].target` | Ids of the connected nodes |
 
-#### `global_settings` (optional)
-
-- `name`: A string representing the graph name (for UI or labeling purposes)
-- `color`: A string specifying a color that overrides all individual node and edge colors
-
-#### `nodes`
-
-- `id`: Unique integer identifier for the node
-- `label`: (Optional) A string label for the node
-- `color`: (Optional) Color of the individual node (overridden if a global color is set)
-- `pos`: A list of two numbers `[x, y]` representing the position of the node. Both integers and floats are supported, including mixed types.
-
-#### `edges`
-
-- `source`: ID of the source node
-- `target`: ID of the target node
-
-> **Note:** If a `color` is provided in `global_settings`, it will override all individual `color` values for nodes and edges.
+An example file is in `JSONTools/graph.json`.
 
 ---
 
-## Random Graph Generation
+## License
 
-You can also generate random graphs with parameters like:
-
-- Number of nodes
-- Edge density
-- Optional random labels or colors
+[MIT](LICENSE) © 2025 MrXMrQ
